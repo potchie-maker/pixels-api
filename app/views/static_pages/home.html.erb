@@ -1,0 +1,31 @@
+<% content_for :title, "Home" %>
+
+<%= form_with url: root_path, method: :get do |f| %>
+  <div>
+    <%= f.label :collection_id %>
+    <%= f.text_field :collection_id, value: @searched_id %>
+  </div>
+  <%= f.submit "Search"%>
+<% end %>
+
+<% if @media %>
+  <h3><a href="https://www.pexels.com">Photos provided by Pexels</a></h3>
+  <h3>Click photos to visit their page.</h3>
+
+  <% @media.each do |photo| %>
+    <a href=<%= photo["url"] %>>
+      <%= image_tag(photo.dig("src", "medium")) %>
+    </a>
+    <div>Photographer: <a href="<%= photo["photographer_url"] %>"><%= photo["photographer"] %></a></div>
+  <% end %>
+
+  <div>
+    <a href="https://www.pexels.com">
+      <img src="https://images.pexels.com/lib/api/pexels.png" />
+    </a>
+  </div>
+<% end %>
+
+<% if @message %>
+  <div><%= @message %></div>
+<% end %>
