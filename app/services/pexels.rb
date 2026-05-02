@@ -2,8 +2,8 @@ class Pexels
   include HTTParty
   base_uri "https://api.pexels.com"
 
-  def initialize(auth)
-    @options = { headers: { "Authorization": auth } }
+  def initialize
+    @options = { headers: { authorization: Rails.application.credentials.dig(:pexels, :api_key) } }
   end
 
   def collection_media(collection_id)
